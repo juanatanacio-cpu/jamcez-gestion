@@ -115,7 +115,17 @@
   <div class="flex-1 flex flex-col min-w-0 pb-20 md:pb-6">
 
     <!-- Header Superior -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-20 px-4 md:px-6 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+    <!-- Botones de Respaldo JSON -->
+<div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+  <button type="button" onclick="exportarRespaldoJSON()" style="background:#009639; color:#FFFFFF; border:none; padding:8px 14px; border-radius:8px; font-weight:600; cursor:pointer; font-size:13px;">
+    📤 Exportar Respaldo (.json)
+  </button>
+  
+  <label for="inputImportarJSON" style="background:#0055B8; color:#FFFFFF; padding:8px 14px; border-radius:8px; font-weight:600; cursor:pointer; font-size:13px; display:inline-block;">
+    📥 Importar Respaldo
+  </label>
+  <input type="file" id="inputImportarJSON" accept=".json,application/json" style="display:none;" onchange="importarRespaldoJSON(event)">
+</div><header class="bg-white border-b border-slate-200 sticky top-0 z-20 px-4 md:px-6 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
       <div class="flex items-center gap-3">
         <!-- Mini logo solo móvil -->
         <div class="md:hidden w-9 h-9 rounded-lg bg-jamcez-navy flex items-center justify-center shrink-0">
@@ -1540,7 +1550,79 @@
 
     window.onload = function () {
       renderAll();
-    };
+    };// === RESPALDO Y RESTAURACIÓN EN JSON ===
+
+function exportarRespaldoJSON() {
+  try {
+    const datos = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const clave = localStorage.key(i);
+      datos[clave] = localStorage.getItem(clave);
+    }
+
+    const contenido = JSON.stringify({
+      app: "jamcez-gestion",
+      fechaRespaldo: new Date().toISOString(),
+      data: datos
+    }, null, 2);
+
+    const blob = new Blob([contenido], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    
+    const hoy = new Date().toISOString().slice(0, 10);
+    a.href = url;
+    a.download = `respaldo-jamcez-${hoy}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+
+    alert("Respaldo descargado correctamente: respaldo-jamcez-" + hoy + ".json");
+  } catch (error) {
+    alert("Error al exportar el respaldo: " + error.message);
+  }
+}
+
+function importarRespaldoJSON(event) {
+  const archivo = event.target.files[0];
+  if (!archivo) return;
+
+  const lector = new FileReader();
+  lector.onload = function(e) {
+    try {
+      const respaldo = JSON.parse(e.target.result);
+      
+      // Validar estructura del archivo
+      if (!respaldo || !respaldo.data || typeof respaldo.data !== "object") {
+        alert("El archivo seleccionado no es un respaldo válido de JAMCEZ Gestión.");
+        return;
+      }
+
+      const confirmar = confirm(
+        "¿Deseas restaurar este respaldo del " + 
+        (respaldo.fechaRespaldo ? respaldo.fechaRespaldo.slice(0, 10) : "archivo") + 
+        "?\nEsto reemplazará los datos actuales en este dispositivo."
+      );
+      if (!confirmar) return;
+
+      // Limpiar datos actuales y cargar los del archivo
+      localStorage.clear();
+      Object.keys(respaldo.data).forEach((clave) => {
+        localStorage.setItem(clave, respaldo.data[clave]);
+      });
+
+      alert("Datos restaurados con éxito. La página se recargará para mostrar los cambios.");
+      location.reload();
+    } catch (error) {
+      alert("No se pudo leer el archivo JSON. Verifica que no esté dañado.");
+    } finally {
+      // Limpiar el input para poder volver a seleccionar el mismo archivo si hace falta
+      event.target.value = "";
+    }
+  };
+  lector.readAsText(archivo);
+}
   </script>
 </body>
 </html>
