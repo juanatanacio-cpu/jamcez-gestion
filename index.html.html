@@ -1,0 +1,2066 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B1B3D" />
+  <title>JAMCEZ Gestión | Servicios TI & CCTV</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fuente Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Iconos Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Lector QR y Código de Barras -->
+  <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            jamcez: {
+              navy: '#0B1B3D',
+              blue: '#0055B8',
+              green: '#009639',
+              bg: '#F4F7FA',
+              yape: '#742384',
+              plin: '#00C2C7'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F4F7FA;
+      color: #0B1B3D;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F4F7FA; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+    .modal-backdrop {
+      background-color: rgba(11, 27, 61, 0.65);
+      backdrop-filter: blur(4px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row antialiased overflow-x-hidden">
+
+  <!-- ===================================================================== -->
+  <!-- BARRA LATERAL (DESKTOP)                                               -->
+  <!-- ===================================================================== -->
+  <aside class="hidden md:flex md:flex-col md:w-64 bg-jamcez-navy text-white shrink-0 sticky top-0 h-screen shadow-xl z-30">
+    <!-- Logo Corporativo Escudo SVG -->
+    <div class="p-5 border-b border-white/10 flex items-center gap-3">
+      <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center shrink-0 border border-white/20">
+        <svg viewBox="0 0 64 64" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 4L8 14V30C8 46.5 18.2 58.2 32 62C45.8 58.2 56 46.5 56 30V14L32 4Z" fill="#0055B8" stroke="#FFFFFF" stroke-width="2.5"/>
+          <path d="M32 10L14 17.5V29.8C14 42.6 21.8 52 32 55.2V10Z" fill="#009639" opacity="0.92"/>
+          <circle cx="32" cy="30" r="8" fill="#0B1B3D" stroke="#FFFFFF" stroke-width="2.5"/>
+          <circle cx="32" cy="30" r="3" fill="#009639"/>
+          <path d="M22 44H42" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="min-w-0">
+        <h1 class="font-extrabold text-base tracking-tight leading-tight truncate">JAMCEZ</h1>
+        <p class="text-[11px] text-blue-200 font-medium tracking-wide truncate">SERVICIOS E.I.R.L.</p>
+      </div>
+    </div>
+
+    <!-- Navegación -->
+    <nav class="flex-1 p-3 space-y-1.5 overflow-y-auto" id="desktop-nav">
+      <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all bg-jamcez-blue text-white shadow-sm">
+        <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+        <span>Dashboard</span>
+      </button>
+      <button onclick="switchTab('orders')" data-tab="orders" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all text-slate-300 hover:bg-white/10 hover:text-white">
+        <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+        <span>Órdenes y Pagos</span>
+      </button>
+      <button onclick="switchTab('clients')" data-tab="clients" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all text-slate-300 hover:bg-white/10 hover:text-white">
+        <i data-lucide="users" class="w-5 h-5"></i>
+        <span>Clientes y Equipos</span>
+      </button>
+      <button onclick="switchTab('inventory')" data-tab="inventory" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all text-slate-300 hover:bg-white/10 hover:text-white">
+        <i data-lucide="cctv" class="w-5 h-5"></i>
+        <span>Inventario</span>
+      </button>
+      <button onclick="switchTab('warranties')" data-tab="warranties" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all text-slate-300 hover:bg-white/10 hover:text-white">
+        <i data-lucide="shield-check" class="w-5 h-5"></i>
+        <span>Garantías</span>
+      </button>
+    </nav>
+
+    <!-- Footer Sidebar -->
+    <div class="p-4 border-t border-white/10 text-xs text-slate-300 space-y-2">
+      <div class="flex items-center gap-2 text-green-400 font-semibold">
+        <i data-lucide="phone-call" class="w-4 h-4"></i>
+        <span>WhatsApp: 997 929 607</span>
+      </div>
+      <p class="text-[11px] text-slate-400">Bellavista - Callao, Perú</p>
+      <button id="install-pwa-btn" class="hidden w-full mt-2 py-2 px-3 rounded-lg bg-jamcez-green hover:bg-green-700 text-white font-semibold flex items-center justify-center gap-2 transition">
+        <i data-lucide="download" class="w-4 h-4"></i> Instalar App
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- CONTENIDO PRINCIPAL                                                   -->
+  <!-- ===================================================================== -->
+  <div class="flex-1 flex flex-col min-w-0 pb-20 md:pb-6">
+
+    <!-- Botones de Respaldo JSON y Reinicio Limpio -->
+    <div class="px-4 md:px-6 pt-3 flex flex-wrap items-center gap-2">
+      <button type="button" onclick="exportarRespaldoJSON()" class="bg-jamcez-green hover:bg-green-700 text-white px-3.5 py-2 rounded-lg font-semibold text-xs flex items-center gap-1.5 shadow-sm transition">
+        <i data-lucide="download" class="w-3.5 h-3.5"></i> Exportar Respaldo (.json)
+      </button>
+      <label for="inputImportarJSON" class="bg-jamcez-blue hover:bg-blue-700 text-white px-3.5 py-2 rounded-lg font-semibold text-xs flex items-center gap-1.5 shadow-sm cursor-pointer transition">
+        <i data-lucide="upload" class="w-3.5 h-3.5"></i> Importar Respaldo
+      </label>
+      <input type="file" id="inputImportarJSON" accept=".json,application/json" class="hidden" onchange="prepararImportacionJSON(event)" />
+      <button type="button" onclick="abrirModalBorrarTodo()" class="bg-red-600 hover:bg-red-700 text-white px-3.5 py-2 rounded-lg font-semibold text-xs flex items-center gap-1.5 shadow-sm transition">
+        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Empezar de Cero / Borrar Demo
+      </button>
+    </div>
+
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-20 px-4 md:px-6 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm mt-2">
+      <div class="flex items-center gap-3">
+        <!-- Mini logo solo móvil -->
+        <div class="md:hidden w-9 h-9 rounded-lg bg-jamcez-navy flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 64 64" class="w-6 h-6" fill="none">
+            <path d="M32 4L8 14V30C8 46.5 18.2 58.2 32 62C45.8 58.2 56 46.5 56 30V14L32 4Z" fill="#0055B8" stroke="#FFFFFF" stroke-width="3"/>
+            <path d="M32 10L14 17.5V29.8C14 42.6 21.8 52 32 55.2V10Z" fill="#009639"/>
+            <circle cx="32" cy="30" r="6" fill="#0B1B3D" stroke="#FFFFFF" stroke-width="2.5"/>
+          </svg>
+        </div>
+        <div>
+          <h2 id="page-title" class="text-lg md:text-xl font-extrabold text-jamcez-navy leading-tight">Dashboard</h2>
+          <p class="text-xs text-slate-500 hidden sm:block">Panel de control de pagos, órdenes, inventario y garantías</p>
+        </div>
+      </div>
+
+      <!-- Acciones Rápidas Globales -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="openEquipmentModal()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-jamcez-navy text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+          <i data-lucide="monitor-smartphone" class="w-4 h-4 text-jamcez-blue"></i>
+          <span class="hidden sm:inline">+ Agregar Equipo</span>
+          <span class="sm:hidden">Equipo</span>
+        </button>
+        <button onclick="openOrderModal()" class="px-3.5 py-2 rounded-xl bg-jamcez-blue hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i>
+          <span>Nueva Orden</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Contenedor de Vistas -->
+    <main class="flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto space-y-6">
+
+      <!-- ================================================================= -->
+      <!-- VISTA 1: DASHBOARD                                                -->
+      <!-- ================================================================= -->
+      <section id="view-dashboard" class="space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-start justify-between">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Recaudado</p>
+              <p id="kpi-collected" class="text-2xl font-extrabold text-jamcez-green mt-1">S/ 0.00</p>
+              <p class="text-xs text-slate-500 mt-1">Pagos confirmados</p>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-green-50 text-jamcez-green flex items-center justify-center">
+              <i data-lucide="wallet" class="w-6 h-6"></i>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-start justify-between">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Por Cobrar</p>
+              <p id="kpi-pending" class="text-2xl font-extrabold text-amber-600 mt-1">S/ 0.00</p>
+              <p class="text-xs text-slate-500 mt-1">Saldos y pendientes</p>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+              <i data-lucide="clock" class="w-6 h-6"></i>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-start justify-between">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Órdenes Activas</p>
+              <p id="kpi-orders" class="text-2xl font-extrabold text-jamcez-blue mt-1">0</p>
+              <p class="text-xs text-slate-500 mt-1">En proceso o pendientes</p>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-blue-50 text-jamcez-blue flex items-center justify-center">
+              <i data-lucide="wrench" class="w-6 h-6"></i>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-start justify-between">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Garantías Vigentes</p>
+              <p id="kpi-warranties" class="text-2xl font-extrabold text-jamcez-navy mt-1">0</p>
+              <p class="text-xs text-slate-500 mt-1">Equipos protegidos</p>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-slate-100 text-jamcez-navy flex items-center justify-center">
+              <i data-lucide="shield-check" class="w-6 h-6"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-jamcez-navy flex items-center gap-2">
+                <i data-lucide="pie-chart" class="w-5 h-5 text-jamcez-blue"></i>
+                Ingresos por Medio de Pago
+              </h3>
+            </div>
+            <div id="payment-breakdown-container" class="space-y-4"></div>
+          </div>
+
+          <div class="lg:col-span-2 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-jamcez-navy flex items-center gap-2">
+                <i data-lucide="activity" class="w-5 h-5 text-jamcez-green"></i>
+                Órdenes Recientes
+              </h3>
+              <button onclick="switchTab('orders')" class="text-xs font-semibold text-jamcez-blue hover:underline">Ver todas →</button>
+            </div>
+            <div id="dashboard-recent-orders" class="space-y-3"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- VISTA 2: ÓRDENES DE SERVICIO Y CONFIRMACIÓN DE PAGO               -->
+      <!-- ================================================================= -->
+      <section id="view-orders" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[200px]">
+            <div class="relative flex-1 min-w-[200px]">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input id="order-search" oninput="renderOrders()" type="text" placeholder="Buscar por cliente, servicio, fecha, N° op..." class="w-full pl-9 pr-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-jamcez-blue" />
+            </div>
+            <select id="order-payment-filter" onchange="renderOrders()" class="py-2 px-3 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-jamcez-blue">
+              <option value="ALL">Todos los pagos</option>
+              <option value="Pagado">Pagados</option>
+              <option value="Pago Parcial / Adelanto">Pago Parcial / Adelanto</option>
+              <option value="Pendiente">Pendientes</option>
+            </select>
+          </div>
+          <button onclick="openOrderModal()" class="px-4 py-2 rounded-xl bg-jamcez-blue hover:bg-blue-700 text-white text-sm font-semibold flex items-center gap-2">
+            <i data-lucide="plus" class="w-4 h-4"></i> + Nueva Orden
+          </button>
+        </div>
+
+        <div id="orders-list" class="grid grid-cols-1 gap-4"></div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- VISTA 3: CLIENTES Y EQUIPOS                                       -->
+      <!-- ================================================================= -->
+      <section id="view-clients" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div class="relative flex-1 min-w-[200px]">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="client-search" oninput="renderClients()" type="text" placeholder="Buscar cliente por nombre o teléfono..." class="w-full pl-9 pr-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-jamcez-blue" />
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="importDeviceContacts()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-jamcez-navy text-sm font-semibold flex items-center gap-2 transition">
+              <i data-lucide="contact" class="w-4 h-4 text-jamcez-blue"></i> Importar Contacto
+            </button>
+            <button onclick="openClientModal()" class="px-4 py-2 rounded-xl bg-jamcez-blue hover:bg-blue-700 text-white text-sm font-semibold flex items-center gap-2">
+              <i data-lucide="user-plus" class="w-4 h-4"></i> + Nuevo Cliente
+            </button>
+          </div>
+        </div>
+
+        <div id="clients-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- VISTA 4: INVENTARIO (CÁMARAS Y NVR / DVR)                         -->
+      <!-- ================================================================= -->
+      <section id="view-inventory" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <!-- Pestañas -->
+            <div class="flex flex-wrap gap-1.5 bg-slate-100 p-1 rounded-xl">
+              <button onclick="switchInventoryTab('camaras')" data-inv-tab="camaras" class="inv-tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-white text-jamcez-navy shadow-sm">Cámaras</button>
+              <button onclick="switchInventoryTab('grabadores')" data-inv-tab="grabadores" class="inv-tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-jamcez-navy">NVR / DVR</button>
+              <button onclick="switchInventoryTab('otros')" data-inv-tab="otros" class="inv-tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-jamcez-navy">Otros Repuestos</button>
+            </div>
+            <!-- Botones de Acción -->
+            <div class="flex flex-wrap gap-2">
+              <button onclick="openScannerForQuickAdd()" class="px-3.5 py-2 rounded-xl bg-jamcez-green hover:bg-green-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5">
+                <i data-lucide="scan-barcode" class="w-4 h-4"></i> Escanear QR / Barras
+              </button>
+              <button onclick="openInventoryModal('camaras')" class="px-3.5 py-2 rounded-xl bg-jamcez-blue hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5">
+                <i data-lucide="camera" class="w-4 h-4"></i> + Cámara
+              </button>
+              <button onclick="openInventoryModal('grabadores')" class="px-3.5 py-2 rounded-xl bg-jamcez-navy hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5">
+                <i data-lucide="hard-drive" class="w-4 h-4"></i> + NVR / DVR
+              </button>
+            </div>
+          </div>
+
+          <!-- Buscador rápido de Inventario -->
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="inventory-search" oninput="renderInventory()" type="text" placeholder="Buscar en stock por modelo, marca o código SKU / QR..." class="w-full pl-9 pr-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-jamcez-blue" />
+          </div>
+        </div>
+
+        <div id="inventory-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- VISTA 5: GARANTÍAS                                                -->
+      <!-- ================================================================= -->
+      <section id="view-warranties" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div class="relative flex-1 min-w-[200px]">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="warranty-search" oninput="renderWarranties()" type="text" placeholder="Buscar equipo, serie o cliente..." class="w-full pl-9 pr-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-jamcez-blue" />
+          </div>
+          <select id="warranty-filter" onchange="renderWarranties()" class="py-2 px-3 text-sm border border-slate-200 rounded-xl bg-white">
+            <option value="ALL">Todas las garantías</option>
+            <option value="VIGENTE">Vigentes</option>
+            <option value="POR_VENCER">Por vencer (≤ 30 días)</option>
+            <option value="VENCIDA">Vencidas</option>
+          </select>
+        </div>
+
+        <div id="warranties-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- NAVEGACIÓN INFERIOR (MÓVIL)                                           -->
+  <!-- ===================================================================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-jamcez-navy text-white border-t border-white/10 flex justify-around py-2 px-1 z-30 shadow-lg">
+    <button onclick="switchTab('dashboard')" data-tab="dashboard" class="mob-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-white">
+      <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+      <span class="text-[10px] font-semibold">Inicio</span>
+    </button>
+    <button onclick="switchTab('orders')" data-tab="orders" class="mob-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-slate-400">
+      <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+      <span class="text-[10px] font-semibold">Órdenes</span>
+    </button>
+    <button onclick="switchTab('clients')" data-tab="clients" class="mob-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-slate-400">
+      <i data-lucide="users" class="w-5 h-5"></i>
+      <span class="text-[10px] font-semibold">Clientes</span>
+    </button>
+    <button onclick="switchTab('inventory')" data-tab="inventory" class="mob-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-slate-400">
+      <i data-lucide="cctv" class="w-5 h-5"></i>
+      <span class="text-[10px] font-semibold">Stock</span>
+    </button>
+    <button onclick="switchTab('warranties')" data-tab="warranties" class="mob-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-slate-400">
+      <i data-lucide="shield-check" class="w-5 h-5"></i>
+      <span class="text-[10px] font-semibold">Garantías</span>
+    </button>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- MODALES                                                               -->
+  <!-- ===================================================================== -->
+
+  <!-- MODAL: Nueva / Editar Orden + Confirmación de Pago -->
+  <div id="modal-order" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden my-auto">
+      <div class="bg-jamcez-navy text-white px-5 py-4 flex items-center justify-between">
+        <h3 id="modal-order-title" class="font-bold text-lg flex items-center gap-2">
+          <i data-lucide="clipboard-list" class="w-5 h-5 text-blue-300"></i> Nueva Orden de Servicio
+        </h3>
+        <button onclick="closeModal('modal-order')" class="text-slate-300 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="form-order" onsubmit="saveOrder(event)" class="p-5 space-y-4 max-h-[80vh] overflow-y-auto">
+        <input type="hidden" id="order-id" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-jamcez-navy mb-1">Cliente *</label>
+            <select id="order-client" required onchange="populateOrderEquipments()" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-jamcez-blue focus:outline-none"></select>
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-xs font-bold text-jamcez-navy">Equipo asociado</label>
+              <button type="button" onclick="openEquipmentModal(document.getElementById('order-client').value)" class="text-[11px] font-semibold text-jamcez-blue hover:underline">+ Agregar Equipo</button>
+            </div>
+            <select id="order-equipment" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-jamcez-blue focus:outline-none"></select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-jamcez-navy mb-1">Tipo de Servicio / Venta *</label>
+            <input id="order-service" required type="text" placeholder="Ej: Instalación 4 cámaras CCTV / Mantenimiento PC" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-jamcez-blue focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-jamcez-navy mb-1">Fecha del Servicio *</label>
+            <input id="order-date" required type="date" onchange="syncOrderPaymentDate()" class="w-full px-3 py-2 text-sm font-semibold text-jamcez-navy border border-slate-300 rounded-xl focus:ring-2 focus:ring-jamcez-blue focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-jamcez-navy mb-1">Estado del Servicio</label>
+          <select id="order-status" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white">
+            <option value="Pendiente">Pendiente</option>
+            <option value="En proceso">En proceso</option>
+            <option value="Completado">Completado</option>
+            <option value="Entregado">Entregado</option>
+          </select>
+        </div>
+
+        <!-- Producto de Inventario (Opcional, descuenta stock) -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-jamcez-navy mb-1">Agregar producto del inventario (descuenta stock)</label>
+            <select id="order-inv-item" onchange="autoAddInvPrice()" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-jamcez-navy mb-1">Cantidad</label>
+            <input id="order-inv-qty" type="number" min="0" value="0" onchange="autoAddInvPrice()" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" />
+          </div>
+        </div>
+
+        <!-- SECCIÓN DE CONFIRMACIÓN DE PAGO -->
+        <div class="border-2 border-jamcez-blue/20 bg-blue-50/40 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-extrabold text-jamcez-navy flex items-center gap-2">
+              <i data-lucide="badge-dollar-sign" class="w-5 h-5 text-jamcez-green"></i>
+              Confirmación de Pago (S/)
+            </h4>
+            <button type="button" onclick="setOrderFullPaid()" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-jamcez-green text-white hover:bg-green-700 transition">
+              Marcar Pagado Total
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-jamcez-navy mb-1">Total Orden (S/) *</label>
+              <input id="order-total" required type="number" step="0.01" min="0" oninput="recalcOrderBalance()" class="w-full px-3 py-2 text-sm font-bold border border-slate-300 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-jamcez-navy mb-1">Monto Recibido (S/)</label>
+              <input id="order-paid" type="number" step="0.01" min="0" value="0" oninput="recalcOrderBalance()" class="w-full px-3 py-2 text-sm font-bold text-jamcez-green border border-slate-300 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Saldo Pendiente</label>
+              <div id="order-balance-display" class="px-3 py-2 text-sm font-extrabold rounded-xl bg-white border border-slate-200 text-amber-600">S/ 0.00</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-jamcez-navy mb-1">Estado de Pago</label>
+              <select id="order-payment-status" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white font-semibold">
+                <option value="Pendiente">Pendiente</option>
+                <option value="Pago Parcial / Adelanto">Pago Parcial / Adelanto</option>
+                <option value="Pagado">Pagado</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-jamcez-navy mb-1">Método de Pago</label>
+              <select id="order-payment-method" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white font-semibold">
+                <option value="Contado / Efectivo">Contado / Efectivo</option>
+                <option value="Yape">Yape</option>
+                <option value="Plin">Plin</option>
+                <option value="Transferencia Bancaria">Transferencia Bancaria</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-jamcez-navy mb-1">N° de Operación / Aprobación</label>
+              <input id="order-payment-ref" type="text" placeholder="Ej: #123456 (Yape/Plin/Transf.)" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-jamcez-navy mb-1">Fecha de Pago</label>
+              <input id="order-payment-date" type="date" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-jamcez-navy mb-1">Notas de pago</label>
+            <input id="order-payment-notes" type="text" placeholder="Ej: Pagó adelanto al iniciar instalación" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" />
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('modal-order')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">Cancelar</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-jamcez-blue hover:bg-blue-700 text-white text-sm font-bold shadow-sm">Guardar Orden</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL RÁPIDO: Confirmar / Liquidar Pago -->
+  <div id="modal-quick-pay" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="bg-jamcez-green text-white px-5 py-4 flex items-center justify-between">
+        <h3 class="font-bold text-base flex items-center gap-2">
+          <i data-lucide="check-circle-2" class="w-5 h-5"></i> Confirmar Pago
+        </h3>
+        <button onclick="closeModal('modal-quick-pay')" class="text-white/80 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form onsubmit="saveQuickPayment(event)" class="p-5 space-y-4">
+        <input type="hidden" id="qp-order-id" />
+        <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 flex justify-between items-center text-sm">
+          <div>
+            <p id="qp-client-name" class="font-bold text-jamcez-navy"></p>
+            <p id="qp-order-summary" class="text-xs text-slate-500"></p>
+          </div>
+          <div class="text-right">
+            <p class="text-[11px] text-slate-500">Total Orden</p>
+            <p id="qp-total" class="font-extrabold text-jamcez-navy"></p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-jamcez-navy mb-1">Monto Recibido (S/)</label>
+            <input id="qp-paid" type="number" step="0.01" min="0" required oninput="updateQpBalance()" class="w-full px-3 py-2 text-sm font-bold text-jamcez-green border border-slate-300 rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Saldo Restante</label>
+            <div id="qp-balance" class="px-3 py-2 text-sm font-extrabold rounded-xl bg-amber-50 text-amber-700 border border-amber-200">S/ 0.00</div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-jamcez-navy mb-1">Método de Pago</label>
+          <select id="qp-method" class="w-full px-3 py-2 text-sm font-semibold border border-slate-300 rounded-xl bg-white">
+            <option value="Contado / Efectivo">Contado / Efectivo</option>
+            <option value="Yape">Yape</option>
+            <option value="Plin">Plin</option>
+            <option value="Transferencia Bancaria">Transferencia Bancaria</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-jamcez-navy mb-1">N° Operación</label>
+            <input id="qp-ref" type="text" placeholder="Ej: #458921" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-jamcez-navy mb-1">Fecha de Pago</label>
+            <input id="qp-date" type="date" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" />
+          </div>
+        </div>
+
+        <button type="button" onclick="qpLiquidateAll()" class="w-full py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-jamcez-green border border-emerald-200 text-xs font-bold transition">
+          Liquidar Saldo Completo (1 clic)
+        </button>
+
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeModal('modal-quick-pay')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold">Cancelar</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-jamcez-green hover:bg-green-700 text-white text-sm font-bold">Guardar Confirmación</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Cliente -->
+  <div id="modal-client" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="bg-jamcez-navy text-white px-5 py-4 flex items-center justify-between">
+        <h3 class="font-bold text-base">Registrar / Editar Cliente</h3>
+        <button onclick="closeModal('modal-client')" class="text-slate-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="saveClient(event)" class="p-5 space-y-3">
+        <input type="hidden" id="client-id" />
+        <div>
+          <label class="block text-xs font-bold text-jamcez-navy mb-1">Nombre Completo / Razón Social *</label>
+          <input id="client-name" required type="text" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-jamcez-navy mb-1">Teléfono / WhatsApp *</label>
+          <input id="client-phone" required type="text" placeholder="Ej: 997929607" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-jamcez-navy mb-1">Dirección</label>
+          <input id="client-address" type="text" placeholder="Ej: Bellavista, Callao" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-jamcez-navy mb-1">Notas</label>
+          <textarea id="client-notes" rows="2" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('modal-client')" class="px-4 py-2 rounded-xl bg-slate-100 text-sm font-semibold">Cancelar</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-jamcez-blue text-white text-sm font-bold">Guardar Cliente</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Equipo -->
+  <div id="modal-equipment" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="bg-jamcez-navy text-white px-5 py-4 flex items-center justify-between">
+        <h3 class="font-bold text-base">Agregar / Editar Equipo</h3>
+        <button onclick="closeModal('modal-equipment')" class="text-slate-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="saveEquipment(event)" class="p-5 space-y-3">
+        <input type="hidden" id="eq-id" />
+        <div>
+          <label class="block text-xs font-bold text-jamcez-navy mb-1">Cliente *</label>
+          <select id="eq-client" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white"></select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-jamcez-navy mb-1">Tipo *</label>
+            <select id="eq-type" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white">
+              <option value="Sistema CCTV">Sistema CCTV</option>
+              <option value="Laptop">Laptop</option>
+              <option value="PC Escritorio">PC Escritorio</option>
+              <option value="Impresora">Impresora</option>
+              <option value="NVR / DVR">NVR / DVR</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-jamcez-navy mb-1">Marca *</label>
+            <input id="eq-brand" required type="text" placeholder="Ej: Hikvision / HP" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-jamcez-navy mb-1">Modelo *</label>
+            <input id="eq-model" required type="text" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-jamcez-navy mb-1">N° Serie</label>
+            <input id="eq-serial" type="text" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-jamcez-navy mb-1">Vencimiento de Garantía</label>
+          <input id="eq-warranty" type="date" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('modal-equipment')" class="px-4 py-2 rounded-xl bg-slate-100 text-sm font-semibold">Cancelar</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-jamcez-blue text-white text-sm font-bold">Guardar Equipo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Inventario (Cámaras / NVR / DVR / Repuestos) CON FOTO Y ESCÁNER QR/BARRAS -->
+  <div id="modal-inventory" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden my-auto">
+      <div class="bg-jamcez-navy text-white px-5 py-4 flex items-center justify-between">
+        <h3 id="modal-inv-title" class="font-bold text-base">Agregar Stock</h3>
+        <button onclick="closeModal('modal-inventory')" class="text-slate-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="saveInventory(event)" class="p-5 space-y-3 max-h-[85vh] overflow-y-auto">
+        <div>
+          <label class="block text-xs font-bold text-jamcez-navy mb-1">Categoría</label>
+          <select id="inv-category" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white">
+            <option value="camaras">Cámaras CCTV</option>
+            <option value="grabadores">Grabadores (NVR / DVR)</option>
+            <option value="otros">Otros Repuestos</option>
+          </select>
+        </div>
+
+        <!-- Campo Código / QR / Barras -->
+        <div>
+          <label class="block text-xs font-bold text-jamcez-navy mb-1">Código / SKU / QR / Barras</label>
+          <div class="flex gap-2">
+            <input id="inv-code" type="text" placeholder="Escanea o escribe el código" class="flex-1 px-3 py-2 text-sm border border-slate-300 rounded-xl" />
+            <button type="button" onclick="abrirEscaner('inv-code')" class="px-3.5 py-2 rounded-xl bg-jamcez-blue hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5 whitespace-nowrap">
+              <i data-lucide="scan-barcode" class="w-4 h-4"></i> Escanear
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-jamcez-navy mb-1">Marca y Modelo *</label>
+          <input id="inv-model" required type="text" placeholder="Ej: Hikvision DS-2CE16D0T-EXIPF" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" />
+          <p class="text-[11px] text-slate-500 mt-1">Si el código o modelo ya existe, se sumará la cantidad al stock actual.</p>
+        </div>
+
+        <!-- Foto del producto -->
+        <div>
+          <label class="block text-xs font-bold text-jamcez-navy mb-1">Foto del producto</label>
+          <div class="flex items-center gap-2">
+            <input type="file" id="inv-foto-input" accept="image/*" capture="environment" class="hidden" onchange="procesarFotoProducto(event)" />
+            <button type="button" onclick="document.getElementById('inv-foto-input').click()" class="px-3.5 py-2 rounded-xl bg-jamcez-green hover:bg-green-700 text-white text-xs font-bold flex items-center gap-1.5">
+              <i data-lucide="camera" class="w-4 h-4"></i> Tomar Foto
+            </button>
+            <button type="button" id="btn-quitar-foto" onclick="quitarFotoProducto()" class="hidden px-3 py-2 rounded-xl bg-red-100 hover:bg-red-200 text-red-700 text-xs font-bold">
+              Quitar
+            </button>
+          </div>
+          <div id="inv-foto-preview-wrap" class="hidden mt-2">
+            <img id="inv-foto-preview" src="" alt="Vista previa" class="w-24 h-24 object-cover rounded-xl border-2 border-jamcez-green" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-jamcez-navy mb-1">Cantidad</label>
+            <input id="inv-stock" required type="number" min="1" value="1" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-jamcez-navy mb-1">Costo (S/)</label>
+            <input id="inv-cost" required type="number" step="0.01" min="0" value="0" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-jamcez-navy mb-1">Venta (S/)</label>
+            <input id="inv-price" required type="number" step="0.01" min="0" value="0" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('modal-inventory')" class="px-4 py-2 rounded-xl bg-slate-100 text-sm font-semibold">Cancelar</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-jamcez-green text-white text-sm font-bold">Guardar Stock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Escáner QR / Código de Barras -->
+  <div id="modal-escaner" class="hidden fixed inset-0 z-[60] modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="bg-jamcez-navy text-white px-5 py-3 flex items-center justify-between">
+        <h3 class="font-bold text-sm flex items-center gap-2">
+          <i data-lucide="scan-barcode" class="w-4 h-4 text-green-400"></i> Escanear QR / Código de barras
+        </h3>
+        <button onclick="cerrarEscaner()" class="text-slate-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-4 text-center space-y-3">
+        <div id="lector-qr" class="w-full rounded-xl overflow-hidden bg-black min-h-[220px]"></div>
+        <p id="escaner-estado" class="text-xs font-medium text-slate-600">Apunta la cámara al código de barras o QR...</p>
+        <button type="button" onclick="cerrarEscaner()" class="px-5 py-2 rounded-xl bg-jamcez-navy text-white text-xs font-bold">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Confirmar Importación JSON -->
+  <div id="modal-confirm-import" class="hidden fixed inset-0 z-[60] modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="bg-jamcez-navy text-white px-5 py-4 flex items-center justify-between">
+        <h3 class="font-bold text-base flex items-center gap-2">
+          <i data-lucide="upload" class="w-5 h-5 text-blue-300"></i> Restaurar Respaldo JSON
+        </h3>
+        <button onclick="cancelarImportacionJSON()" class="text-slate-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-5 space-y-4">
+        <p id="import-confirm-text" class="text-sm text-slate-700 leading-relaxed"></p>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="cancelarImportacionJSON()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">Cancelar</button>
+          <button type="button" onclick="confirmarImportacionJSON()" class="px-5 py-2 rounded-xl bg-jamcez-blue hover:bg-blue-700 text-white text-sm font-bold">Sí, Restaurar Datos</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Confirmar Borrar Todo / Empezar de Cero -->
+  <div id="modal-confirm-reset" class="hidden fixed inset-0 z-[60] modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="bg-red-600 text-white px-5 py-4 flex items-center justify-between">
+        <h3 class="font-bold text-base flex items-center gap-2">
+          <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-200"></i> Empezar de Cero
+        </h3>
+        <button onclick="closeModal('modal-confirm-reset')" class="text-white/80 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-5 space-y-4">
+        <p class="text-sm text-slate-700 leading-relaxed">
+          ¿Estás seguro de eliminar <strong>todos los clientes, equipos, inventario y órdenes</strong> actuales?
+        </p>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-800 font-medium">
+          Se borrarán los datos de demostración y el sistema quedará completamente en blanco para registrar tu información real (incluso si recargas la página). Si deseas conservar algo, exporta primero un respaldo JSON.
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeModal('modal-confirm-reset')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">Cancelar</button>
+          <button type="button" onclick="confirmarBorrarTodo()" class="px-5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold shadow-sm">Sí, Borrar Todo y Empezar de Cero</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICACIÓN -->
+  <div id="toast" class="hidden fixed bottom-20 md:bottom-6 right-4 z-50 bg-jamcez-navy text-white px-4 py-3 rounded-xl shadow-xl text-sm font-semibold flex items-center gap-2 border border-white/10">
+    <i data-lucide="info" class="w-4 h-4 text-green-400"></i>
+    <span id="toast-msg">Acción completada</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT COMPLETO + MANIFEST PWA                                    -->
+  <!-- ===================================================================== -->
+  <script>
+    // --- MANIFEST PWA EN LÍNEA ---
+    const manifestObj = {
+      name: "JAMCEZ Gestión - Servicios TI & CCTV",
+      short_name: "JAMCEZ",
+      start_url: ".",
+      display: "standalone",
+      background_color: "#0B1B3D",
+      theme_color: "#0B1B3D",
+      icons: [{
+        src: "data:image/svg+xml;base64," + btoa('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0B1B3D"/><path d="M32 6L10 15V30C10 45 19.5 55.5 32 59C44.5 55.5 54 45 54 30V15L32 6Z" fill="#0055B8" stroke="#fff" stroke-width="2.5"/><path d="M32 11L15 18V29.8C15 41.5 22.5 50 32 53V11Z" fill="#009639"/><circle cx="32" cy="30" r="7" fill="#0B1B3D" stroke="#fff" stroke-width="2.5"/></svg>'),
+        sizes: "192x192",
+        type: "image/svg+xml"
+      }]
+    };
+    const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
+    const manifestLink = document.createElement('link');
+    manifestLink.rel = 'manifest';
+    manifestLink.href = URL.createObjectURL(manifestBlob);
+    document.head.appendChild(manifestLink);
+
+    // --- ESTADO Y PERSISTENCIA ---
+    const STORAGE_KEY = 'jamcez_gestion_v2_data';
+    let currentInventoryTab = 'camaras';
+    let fotoProductoActual = '';
+    let html5QrScanner = null;
+    let escanerTargetInputId = 'inv-code';
+    let escanerQuickAddMode = false;
+    let pendingBackupData = null;
+
+    // Fecha local YYYY-MM-DD (evita desfase UTC en Perú)
+    const todayStr = () => {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    };
+
+    // Parseo seguro YYYY-MM-DD a Date local a medianoche
+    const parseLocalDate = (dateStr) => {
+      if (!dateStr) return null;
+      const parts = dateStr.split('-').map(Number);
+      if (parts.length !== 3) return null;
+      return new Date(parts[0], parts[1] - 1, parts[2]);
+    };
+
+    const getDaysFromToday = (dateStr) => {
+      const target = parseLocalDate(dateStr);
+      if (!target) return -1;
+      const today = parseLocalDate(todayStr());
+      return Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+    };
+
+    const addDaysStr = (days, baseDateStr = null) => {
+      const d = baseDateStr ? (parseLocalDate(baseDateStr) || new Date()) : new Date();
+      d.setDate(d.getDate() + days);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    };
+
+    const defaultData = {
+      clients: [
+        { id: 'c1', name: 'Inversiones Callao SAC', phone: '987654321', address: 'Av. Sáenz Peña 450, Callao', notes: 'Cliente corporativo CCTV' },
+        { id: 'c2', name: 'Carlos Mendoza Pérez', phone: '997123456', address: 'Urb. San José, Bellavista', notes: 'Mantenimiento preventivo' },
+        { id: 'c3', name: 'Botica Salud Total', phone: '945888222', address: 'Jr. Colón 210, Callao', notes: 'Sistema de 4 cámaras' }
+      ],
+      equipments: [
+        { id: 'e1', clientId: 'c1', type: 'Sistema CCTV', brand: 'Hikvision', model: 'Kit 4 Cámaras 1080p', serial: 'HK-2026-881', warrantyUntil: addDaysStr(280) },
+        { id: 'e2', clientId: 'c2', type: 'Laptop', brand: 'Lenovo', model: 'IdeaPad 5', serial: 'LN-99420', warrantyUntil: addDaysStr(18) },
+        { id: 'e3', clientId: 'c3', type: 'NVR / DVR', brand: 'Dahua', model: 'XVR1B08-I', serial: 'DH-55102', warrantyUntil: addDaysStr(140) }
+      ],
+      inventory: [
+        { id: 'i1', category: 'camaras', code: '', model: 'Hikvision DS-2CE16D0T 2MP', stock: 8, cost: 58, price: 95, photo: '' },
+        { id: 'i2', category: 'camaras', code: '', model: 'Dahua HAC-B1A21 1080p', stock: 2, cost: 55, price: 90, photo: '' },
+        { id: 'i3', category: 'grabadores', code: '', model: 'DVR Hikvision 4CH TurboHD', stock: 4, cost: 165, price: 245, photo: '' },
+        { id: 'i4', category: 'grabadores', code: '', model: 'NVR Dahua 8CH PoE', stock: 1, cost: 340, price: 480, photo: '' },
+        { id: 'i5', category: 'otros', code: '', model: 'Disco Duro WD Purple 1TB', stock: 5, cost: 175, price: 240, photo: '' }
+      ],
+      orders: [
+        {
+          id: 'o1',
+          clientId: 'c1',
+          equipmentId: 'e1',
+          service: 'Instalación Kit 4 Cámaras Hikvision + Config. App',
+          serviceDate: todayStr(),
+          status: 'Entregado',
+          total: 980,
+          paid: 980,
+          paymentStatus: 'Pagado',
+          paymentMethod: 'Yape',
+          paymentRef: 'OP-849201',
+          paymentDate: todayStr(),
+          paymentNotes: 'Confirmado vía Yape al finalizar pruebas',
+          createdAt: todayStr()
+        },
+        {
+          id: 'o2',
+          clientId: 'c3',
+          equipmentId: 'e3',
+          service: 'Ampliación 2 cámaras adicionales y cableado UTP',
+          serviceDate: todayStr(),
+          status: 'En proceso',
+          total: 420,
+          paid: 200,
+          paymentStatus: 'Pago Parcial / Adelanto',
+          paymentMethod: 'Plin',
+          paymentRef: 'PL-339104',
+          paymentDate: todayStr(),
+          paymentNotes: 'Adelanto para materiales',
+          createdAt: todayStr()
+        },
+        {
+          id: 'o3',
+          clientId: 'c2',
+          equipmentId: 'e2',
+          service: 'Mantenimiento preventivo + Cambio pasta térmica',
+          serviceDate: todayStr(),
+          status: 'Completado',
+          total: 120,
+          paid: 120,
+          paymentStatus: 'Pagado',
+          paymentMethod: 'Contado / Efectivo',
+          paymentRef: '',
+          paymentDate: todayStr(),
+          paymentNotes: 'Cancelado en efectivo en tienda',
+          createdAt: todayStr()
+        },
+        {
+          id: 'o4',
+          clientId: 'c1',
+          equipmentId: 'e1',
+          service: 'Revisión técnica fuente de poder 12V',
+          serviceDate: todayStr(),
+          status: 'Pendiente',
+          total: 150,
+          paid: 0,
+          paymentStatus: 'Pendiente',
+          paymentMethod: 'Transferencia Bancaria',
+          paymentRef: '',
+          paymentDate: '',
+          paymentNotes: '',
+          createdAt: todayStr()
+        }
+      ]
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultData));
+        return JSON.parse(raw);
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultData));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Almacenamiento casi lleno. Reduce fotos o respalda en JSON.');
+      }
+    }
+
+    const fmtSoles = (n) => `S/ ${Number(n || 0).toFixed(2)}`;
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    // --- NAVEGACIÓN ---
+    const pageTitles = {
+      dashboard: 'Dashboard',
+      orders: 'Órdenes de Servicio y Pagos',
+      clients: 'Clientes y Equipos',
+      inventory: 'Inventario de Cámaras y NVR / DVR',
+      warranties: 'Control de Garantías'
+    };
+
+    function switchTab(tab) {
+      ['dashboard', 'orders', 'clients', 'inventory', 'warranties'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.getElementById('page-title').textContent = pageTitles[tab] || 'JAMCEZ Gestión';
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = active
+          ? 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all bg-jamcez-blue text-white shadow-sm'
+          : 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all text-slate-300 hover:bg-white/10 hover:text-white';
+      });
+
+      document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = active
+          ? 'mob-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-white bg-white/10'
+          : 'mob-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-slate-400';
+      });
+
+      renderAll();
+    }
+
+    // --- HELPERS DE BADGES ---
+    function getPaymentStatusBadge(status) {
+      if (status === 'Pagado') {
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-green-100 text-jamcez-green"><i data-lucide="check-circle" class="w-3 h-3"></i> Pagado</span>`;
+      }
+      if (status === 'Pago Parcial / Adelanto') {
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-jamcez-blue"><i data-lucide="clock" class="w-3 h-3"></i> Adelanto</span>`;
+      }
+      return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-700"><i data-lucide="alert-circle" class="w-3 h-3"></i> Pendiente</span>`;
+    }
+
+    function getMethodBadge(method) {
+      if (!method) return '';
+      if (method === 'Yape') return `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-purple-100 text-purple-800">Yape</span>`;
+      if (method === 'Plin') return `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-cyan-100 text-cyan-800">Plin</span>`;
+      if (method === 'Contado / Efectivo') return `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-800">Efectivo</span>`;
+      return `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-200 text-jamcez-navy">Transferencia</span>`;
+    }
+
+    function getOrderEffectiveDate(o) {
+      return o.serviceDate || o.createdAt || o.paymentDate || '1970-01-01';
+    }
+
+    // --- RENDER DASHBOARD ---
+    function renderDashboard() {
+      const totalCollected = state.orders.reduce((sum, o) => sum + Number(o.paid || 0), 0);
+      const totalPending = state.orders.reduce((sum, o) => sum + Math.max(0, Number(o.total || 0) - Number(o.paid || 0)), 0);
+      const activeOrders = state.orders.filter(o => o.status !== 'Entregado').length;
+      const validWarranties = state.equipments.filter(e => getDaysFromToday(e.warrantyUntil) >= 0).length;
+
+      document.getElementById('kpi-collected').textContent = fmtSoles(totalCollected);
+      document.getElementById('kpi-pending').textContent = fmtSoles(totalPending);
+      document.getElementById('kpi-orders').textContent = activeOrders;
+      document.getElementById('kpi-warranties').textContent = validWarranties;
+
+      const methods = {
+        'Contado / Efectivo': { amount: 0, color: 'bg-jamcez-green', text: 'text-jamcez-green' },
+        'Yape': { amount: 0, color: 'bg-purple-700', text: 'text-purple-700' },
+        'Plin': { amount: 0, color: 'bg-cyan-600', text: 'text-cyan-700' },
+        'Transferencia Bancaria': { amount: 0, color: 'bg-jamcez-blue', text: 'text-jamcez-blue' }
+      };
+
+      state.orders.forEach(o => {
+        const paid = Number(o.paid || 0);
+        if (paid > 0 && methods[o.paymentMethod]) {
+          methods[o.paymentMethod].amount += paid;
+        }
+      });
+
+      const breakdownEl = document.getElementById('payment-breakdown-container');
+      breakdownEl.innerHTML = Object.entries(methods).map(([label, info]) => {
+        const pct = totalCollected > 0 ? Math.round((info.amount / totalCollected) * 100) : 0;
+        return `
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span class="text-jamcez-navy">${label}</span>
+              <span class="${info.text}">${fmtSoles(info.amount)} (${pct}%)</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="${info.color} h-full rounded-full transition-all duration-500" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const recentEl = document.getElementById('dashboard-recent-orders');
+      const recent = [...state.orders]
+        .sort((a, b) => getOrderEffectiveDate(b).localeCompare(getOrderEffectiveDate(a)))
+        .slice(0, 4);
+
+      recentEl.innerHTML = recent.map(o => {
+        const client = state.clients.find(c => c.id === o.clientId)?.name || 'Cliente';
+        const balance = Math.max(0, Number(o.total) - Number(o.paid || 0));
+        const sDate = getOrderEffectiveDate(o);
+        return `
+          <div class="p-3 rounded-xl border border-slate-200 hover:bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <p class="font-bold text-sm text-jamcez-navy truncate">${client}</p>
+                <span class="text-[11px] font-semibold text-slate-400">• ${sDate}</span>
+              </div>
+              <p class="text-xs text-slate-500 truncate">${o.service}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              ${getMethodBadge(o.paymentMethod)}
+              ${getPaymentStatusBadge(o.paymentStatus)}
+              <span class="text-sm font-extrabold text-jamcez-navy">${fmtSoles(o.total)}</span>
+              ${balance > 0 ? `<button onclick="openQuickPay('${o.id}')" class="px-2 py-1 rounded-lg bg-jamcez-green text-white text-[11px] font-bold">Cobrar</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- RENDER ÓRDENES ---
+    function renderOrders() {
+      const q = (document.getElementById('order-search')?.value || '').toLowerCase();
+      const payFilter = document.getElementById('order-payment-filter')?.value || 'ALL';
+
+      const filtered = state.orders
+        .filter(o => {
+          const client = state.clients.find(c => c.id === o.clientId)?.name || '';
+          const sDate = getOrderEffectiveDate(o);
+          const matchesQ = client.toLowerCase().includes(q) || o.service.toLowerCase().includes(q) || (o.paymentRef || '').toLowerCase().includes(q) || sDate.includes(q);
+          const matchesPay = payFilter === 'ALL' || o.paymentStatus === payFilter;
+          return matchesQ && matchesPay;
+        })
+        .sort((a, b) => getOrderEffectiveDate(b).localeCompare(getOrderEffectiveDate(a)));
+
+      const container = document.getElementById('orders-list');
+      if (!filtered.length) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-slate-500 border border-slate-200">No se encontraron órdenes con esos filtros.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(o => {
+        const client = state.clients.find(c => c.id === o.clientId) || { name: 'Cliente eliminado', phone: '' };
+        const eq = state.equipments.find(e => e.id === o.equipmentId);
+        const balance = Math.max(0, Number(o.total) - Number(o.paid || 0));
+        const sDate = getOrderEffectiveDate(o);
+
+        return `
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition space-y-3">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <h4 class="font-extrabold text-jamcez-navy text-base">${client.name}</h4>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-blue-50 text-jamcez-blue border border-blue-100">
+                    <i data-lucide="calendar" class="w-3 h-3"></i> ${sDate}
+                  </span>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">${o.status}</span>
+                  ${getPaymentStatusBadge(o.paymentStatus)}
+                </div>
+                <p class="text-sm text-slate-700 font-medium">${o.service}</p>
+                ${eq ? `<p class="text-xs text-slate-500 mt-0.5">Equipo: ${eq.type} - ${eq.brand} ${eq.model}</p>` : ''}
+              </div>
+
+              <div class="text-right">
+                <p class="text-xs text-slate-500">Total Orden</p>
+                <p class="text-xl font-extrabold text-jamcez-navy">${fmtSoles(o.total)}</p>
+                <p class="text-xs font-bold ${balance > 0 ? 'text-amber-600' : 'text-jamcez-green'}">
+                  ${balance > 0 ? `Saldo: ${fmtSoles(balance)}` : 'Pagado completo'}
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-bold text-slate-600">Pago:</span>
+                ${getMethodBadge(o.paymentMethod)}
+                <span class="font-semibold text-jamcez-green">Recibido: ${fmtSoles(o.paid || 0)}</span>
+                ${o.paymentRef ? `<span class="text-slate-600 font-medium">• Op. #${o.paymentRef}</span>` : ''}
+                ${o.paymentDate ? `<span class="text-slate-500">• ${o.paymentDate}</span>` : ''}
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                ${balance > 0 ? `
+                  <button onclick="openQuickPay('${o.id}')" class="px-3 py-1.5 rounded-lg bg-jamcez-green hover:bg-green-700 text-white font-bold flex items-center gap-1 transition">
+                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Confirmar Pago
+                  </button>` : ''}
+                <button onclick="sendWhatsApp('${o.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold flex items-center gap-1 transition">
+                  <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp
+                </button>
+                <button onclick="openOrderModal('${o.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-jamcez-navy font-semibold">
+                  <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+                </button>
+                <button onclick="deleteOrder('${o.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 font-semibold">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- MODALES Y LÓGICA DE ÓRDENES ---
+    function syncOrderPaymentDate() {
+      const sDate = document.getElementById('order-date').value;
+      const pDateEl = document.getElementById('order-payment-date');
+      if (sDate && !pDateEl.dataset.userModified) {
+        pDateEl.value = sDate;
+      }
+    }
+
+    function openOrderModal(orderId = null) {
+      const form = document.getElementById('form-order');
+      form.reset();
+      document.getElementById('order-id').value = orderId || '';
+      document.getElementById('modal-order-title').textContent = orderId ? 'Editar Orden y Pago' : 'Nueva Orden de Servicio';
+      const pDateEl = document.getElementById('order-payment-date');
+      delete pDateEl.dataset.userModified;
+
+      const clientSel = document.getElementById('order-client');
+      clientSel.innerHTML = state.clients.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+
+      const invSel = document.getElementById('order-inv-item');
+      invSel.innerHTML = `<option value="">-- Sin producto de inventario --</option>` +
+        state.inventory.filter(i => i.stock > 0).map(i => `<option value="${i.id}">${i.model} (Stock: ${i.stock}) - ${fmtSoles(i.price)}</option>`).join('');
+
+      if (orderId) {
+        const o = state.orders.find(x => x.id === orderId);
+        if (o) {
+          clientSel.value = o.clientId;
+          populateOrderEquipments();
+          document.getElementById('order-equipment').value = o.equipmentId || '';
+          document.getElementById('order-service').value = o.service;
+          document.getElementById('order-date').value = o.serviceDate || o.createdAt || todayStr();
+          document.getElementById('order-status').value = o.status;
+          document.getElementById('order-total').value = o.total;
+          document.getElementById('order-paid').value = o.paid || 0;
+          document.getElementById('order-payment-status').value = o.paymentStatus;
+          document.getElementById('order-payment-method').value = o.paymentMethod;
+          document.getElementById('order-payment-ref').value = o.paymentRef || '';
+          pDateEl.value = o.paymentDate || o.serviceDate || todayStr();
+          if (o.paymentDate) pDateEl.dataset.userModified = '1';
+          document.getElementById('order-payment-notes').value = o.paymentNotes || '';
+        }
+      } else {
+        populateOrderEquipments();
+        document.getElementById('order-date').value = todayStr();
+        pDateEl.value = todayStr();
+      }
+      recalcOrderBalance();
+      document.getElementById('modal-order').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function populateOrderEquipments() {
+      const clientId = document.getElementById('order-client').value;
+      const eqSel = document.getElementById('order-equipment');
+      const eqs = state.equipments.filter(e => e.clientId === clientId);
+      eqSel.innerHTML = `<option value="">-- Ninguno --</option>` + eqs.map(e => `<option value="${e.id}">${e.type} - ${e.brand} ${e.model}</option>`).join('');
+    }
+
+    function autoAddInvPrice() {
+      const itemId = document.getElementById('order-inv-item').value;
+      const qty = Number(document.getElementById('order-inv-qty').value || 0);
+      if (itemId && qty > 0) {
+        const item = state.inventory.find(i => i.id === itemId);
+        if (item) {
+          document.getElementById('order-total').value = (item.price * qty).toFixed(2);
+          recalcOrderBalance();
+        }
+      }
+    }
+
+    function recalcOrderBalance() {
+      const total = Number(document.getElementById('order-total').value || 0);
+      const paid = Number(document.getElementById('order-paid').value || 0);
+      const bal = Math.max(0, total - paid);
+      const disp = document.getElementById('order-balance-display');
+      disp.textContent = fmtSoles(bal);
+      disp.className = bal === 0 && total > 0
+        ? 'px-3 py-2 text-sm font-extrabold rounded-xl bg-green-50 border border-green-200 text-jamcez-green'
+        : 'px-3 py-2 text-sm font-extrabold rounded-xl bg-amber-50 border border-amber-200 text-amber-700';
+
+      const statusSel = document.getElementById('order-payment-status');
+      if (total > 0 && paid >= total) statusSel.value = 'Pagado';
+      else if (paid > 0 && paid < total) statusSel.value = 'Pago Parcial / Adelanto';
+      else statusSel.value = 'Pendiente';
+    }
+
+    function setOrderFullPaid() {
+      const total = Number(document.getElementById('order-total').value || 0);
+      document.getElementById('order-paid').value = total.toFixed(2);
+      recalcOrderBalance();
+    }
+
+    function saveOrder(e) {
+      e.preventDefault();
+      const id = document.getElementById('order-id').value;
+      const invItemId = document.getElementById('order-inv-item').value;
+      const invQty = Number(document.getElementById('order-inv-qty').value || 0);
+      const chosenServiceDate = document.getElementById('order-date').value || todayStr();
+
+      if (invItemId && invQty > 0) {
+        const item = state.inventory.find(i => i.id === invItemId);
+        if (item) {
+          item.stock = Math.max(0, item.stock - invQty);
+        }
+      }
+
+      const existingOrder = id ? state.orders.find(o => o.id === id) : null;
+
+      const payload = {
+        id: id || 'o_' + Date.now(),
+        clientId: document.getElementById('order-client').value,
+        equipmentId: document.getElementById('order-equipment').value,
+        service: document.getElementById('order-service').value.trim(),
+        serviceDate: chosenServiceDate,
+        status: document.getElementById('order-status').value,
+        total: Number(document.getElementById('order-total').value || 0),
+        paid: Number(document.getElementById('order-paid').value || 0),
+        paymentStatus: document.getElementById('order-payment-status').value,
+        paymentMethod: document.getElementById('order-payment-method').value,
+        paymentRef: document.getElementById('order-payment-ref').value.trim(),
+        paymentDate: document.getElementById('order-payment-date').value,
+        paymentNotes: document.getElementById('order-payment-notes').value.trim(),
+        createdAt: existingOrder ? (existingOrder.createdAt || chosenServiceDate) : chosenServiceDate
+      };
+
+      if (id) {
+        const idx = state.orders.findIndex(o => o.id === id);
+        if (idx >= 0) state.orders[idx] = payload;
+      } else {
+        state.orders.push(payload);
+      }
+
+      saveState();
+      closeModal('modal-order');
+      renderAll();
+      showToast('Orden y estado de pago guardados');
+    }
+
+    function deleteOrder(id) {
+      state.orders = state.orders.filter(o => o.id !== id);
+      saveState();
+      renderAll();
+      showToast('Orden eliminada');
+    }
+
+    // --- CONFIRMACIÓN RÁPIDA DE PAGO ---
+    function openQuickPay(orderId) {
+      const o = state.orders.find(x => x.id === orderId);
+      if (!o) return;
+      const client = state.clients.find(c => c.id === o.clientId)?.name || 'Cliente';
+      document.getElementById('qp-order-id').value = o.id;
+      document.getElementById('qp-client-name').textContent = client;
+      document.getElementById('qp-order-summary').textContent = o.service;
+      document.getElementById('qp-total').textContent = fmtSoles(o.total);
+      document.getElementById('qp-paid').value = Number(o.paid || 0).toFixed(2);
+      document.getElementById('qp-method').value = o.paymentMethod || 'Yape';
+      document.getElementById('qp-ref').value = o.paymentRef || '';
+      document.getElementById('qp-date').value = o.paymentDate || todayStr();
+      updateQpBalance();
+      document.getElementById('modal-quick-pay').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function updateQpBalance() {
+      const o = state.orders.find(x => x.id === document.getElementById('qp-order-id').value);
+      if (!o) return;
+      const paid = Number(document.getElementById('qp-paid').value || 0);
+      const bal = Math.max(0, o.total - paid);
+      document.getElementById('qp-balance').textContent = fmtSoles(bal);
+    }
+
+    function qpLiquidateAll() {
+      const o = state.orders.find(x => x.id === document.getElementById('qp-order-id').value);
+      if (!o) return;
+      document.getElementById('qp-paid').value = Number(o.total).toFixed(2);
+      updateQpBalance();
+    }
+
+    function saveQuickPayment(e) {
+      e.preventDefault();
+      const id = document.getElementById('qp-order-id').value;
+      const o = state.orders.find(x => x.id === id);
+      if (!o) return;
+      const paid = Number(document.getElementById('qp-paid').value || 0);
+      o.paid = paid;
+      o.paymentMethod = document.getElementById('qp-method').value;
+      o.paymentRef = document.getElementById('qp-ref').value.trim();
+      o.paymentDate = document.getElementById('qp-date').value;
+      if (paid >= o.total) o.paymentStatus = 'Pagado';
+      else if (paid > 0) o.paymentStatus = 'Pago Parcial / Adelanto';
+      else o.paymentStatus = 'Pendiente';
+
+      saveState();
+      closeModal('modal-quick-pay');
+      renderAll();
+      showToast('Confirmación de pago actualizada');
+    }
+
+    // --- WHATSAPP CON CONSTANCIA DE PAGO POR ORDEN ---
+    function sendWhatsApp(orderId) {
+      const o = state.orders.find(x => x.id === orderId);
+      if (!o) return;
+      const client = state.clients.find(c => c.id === o.clientId) || { name: 'Cliente', phone: '997929607' };
+      const balance = Math.max(0, Number(o.total) - Number(o.paid || 0));
+      const sDate = getOrderEffectiveDate(o);
+
+      let paymentLine = '';
+      if (o.paymentStatus === 'Pagado') {
+        paymentLine = `✅ *Pago confirmado vía ${o.paymentMethod}*${o.paymentRef ? ` - Op. #${o.paymentRef}` : ''} (${fmtSoles(o.paid)})`;
+      } else if (o.paymentStatus === 'Pago Parcial / Adelanto') {
+        paymentLine = `💵 *Adelanto registrado vía ${o.paymentMethod}*${o.paymentRef ? ` - Op. #${o.paymentRef}` : ''}: ${fmtSoles(o.paid)}\n⏳ *Saldo pendiente:* ${fmtSoles(balance)}`;
+      } else {
+        paymentLine = `⏳ *Estado de pago:* Pendiente (${fmtSoles(o.total)})`;
+      }
+
+      const text =
+        `Hola *${client.name}*, le enviamos el resumen de su orden con *JAMCEZ SERVICIOS E.I.R.L.*:\n\n` +
+        `📅 *Fecha:* ${sDate}\n` +
+        `📋 *Servicio:* ${o.service}\n` +
+        `🔧 *Estado:* ${o.status}\n` +
+        `💰 *Total:* ${fmtSoles(o.total)}\n` +
+        `${paymentLine}\n\n` +
+        `Gracias por su preferencia.\n` +
+        `📞 WhatsApp: 997 929 607 | Bellavista - Callao`;
+
+      const phone = (client.phone || '').replace(/\D/g, '');
+      if (!phone) {
+        showToast('Este cliente no tiene un número de teléfono válido');
+        return;
+      }
+      const fullPhone = phone.startsWith('51') ? phone : `51${phone}`;
+      window.open(`https://wa.me/${fullPhone}?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    // --- WHATSAPP: REPORTE CONSOLIDADO DE ESTADO DE CUENTA Y SERVICIOS POR CLIENTE ---
+    function sendClientReportWhatsApp(clientId) {
+      const client = state.clients.find(c => c.id === clientId);
+      if (!client) return;
+
+      const clientOrders = state.orders
+        .filter(o => o.clientId === clientId)
+        .sort((a, b) => getOrderEffectiveDate(b).localeCompare(getOrderEffectiveDate(a)));
+
+      const clientEquipments = state.equipments.filter(e => e.clientId === clientId);
+
+      const totalFacturado = clientOrders.reduce((sum, o) => sum + Number(o.total || 0), 0);
+      const totalPagado = clientOrders.reduce((sum, o) => sum + Number(o.paid || 0), 0);
+      const saldoPendiente = Math.max(0, totalFacturado - totalPagado);
+
+      let serviciosBlock = '';
+      if (clientOrders.length > 0) {
+        serviciosBlock = clientOrders.map((o, idx) => {
+          const sDate = getOrderEffectiveDate(o);
+          const bal = Math.max(0, Number(o.total) - Number(o.paid || 0));
+          const payInfo = o.paymentStatus === 'Pagado'
+            ? `✅ Pagado (${o.paymentMethod}${o.paymentRef ? ` #${o.paymentRef}` : ''})`
+            : o.paymentStatus === 'Pago Parcial / Adelanto'
+              ? `💵 Adelanto ${fmtSoles(o.paid)} (${o.paymentMethod}) | Saldo: ${fmtSoles(bal)}`
+              : `⏳ Pendiente: ${fmtSoles(o.total)}`;
+          return `${idx + 1}. *[${sDate}]* ${o.service}\n   • Estado: ${o.status} | Total: ${fmtSoles(o.total)}\n   • ${payInfo}`;
+        }).join('\n');
+      } else {
+        serviciosBlock = '_Sin órdenes de servicio registradas a la fecha._';
+      }
+
+      let equiposBlock = '';
+      if (clientEquipments.length > 0) {
+        equiposBlock = `\n\n🛡️ *EQUIPOS Y GARANTÍAS:*\n` + clientEquipments.map(eq => {
+          const diffDays = getDaysFromToday(eq.warrantyUntil);
+          const wStatus = !eq.warrantyUntil
+            ? 'Sin fecha registrada'
+            : diffDays >= 0
+              ? `Vigente hasta ${eq.warrantyUntil} (${diffDays} días)`
+              : `Vencida (${eq.warrantyUntil})`;
+          return `• ${eq.type}: ${eq.brand} ${eq.model}${eq.serial ? ` (S/N: ${eq.serial})` : ''} → ${wStatus}`;
+        }).join('\n');
+      }
+
+      const resumenFinanciero =
+        `📊 *RESUMEN DE CUENTA:*\n` +
+        `• Total Servicios: ${fmtSoles(totalFacturado)}\n` +
+        `• Total Pagado: ${fmtSoles(totalPagado)}\n` +
+        `• *Saldo Pendiente:* ${saldoPendiente > 0 ? `*${fmtSoles(saldoPendiente)}*` : 'S/ 0.00 (Al día ✅)'}`;
+
+      const text =
+        `Hola *${client.name}*, le compartimos su *Reporte de Servicios y Estado de Cuenta* con *JAMCEZ SERVICIOS E.I.R.L.* (al ${todayStr()}):\n\n` +
+        `${resumenFinanciero}\n\n` +
+        `📋 *HISTORIAL DE SERVICIOS (${clientOrders.length}):*\n` +
+        `${serviciosBlock}` +
+        `${equiposBlock}\n\n` +
+        `Gracias por confiar en nosotros.\n` +
+        `📞 WhatsApp: 997 929 607 | Bellavista - Callao`;
+
+      const phone = (client.phone || '').replace(/\D/g, '');
+      if (!phone) {
+        showToast('Este cliente no tiene un número de teléfono válido');
+        return;
+      }
+      const fullPhone = phone.startsWith('51') ? phone : `51${phone}`;
+      window.open(`https://wa.me/${fullPhone}?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    // --- RENDER CLIENTES Y EQUIPOS ---
+    function renderClients() {
+      const q = (document.getElementById('client-search')?.value || '').toLowerCase();
+      const filtered = state.clients.filter(c => c.name.toLowerCase().includes(q) || c.phone.includes(q));
+      const grid = document.getElementById('clients-grid');
+      grid.innerHTML = filtered.map(c => {
+        const eqs = state.equipments.filter(e => e.clientId === c.id);
+        const clientOrders = state.orders.filter(o => o.clientId === c.id);
+        const pendingBalance = clientOrders.reduce((sum, o) => sum + Math.max(0, Number(o.total || 0) - Number(o.paid || 0)), 0);
+
+        return `
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h4 class="font-extrabold text-jamcez-navy text-base">${c.name}</h4>
+                  <p class="text-xs font-semibold text-jamcez-green mt-0.5 flex items-center gap-1">
+                    <i data-lucide="phone" class="w-3.5 h-3.5"></i> ${c.phone}
+                  </p>
+                </div>
+                <button onclick="openClientModal('${c.id}')" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-jamcez-navy"><i data-lucide="edit-2" class="w-3.5 h-3.5"></i></button>
+              </div>
+              <p class="text-xs text-slate-500 mt-2">${c.address || 'Sin dirección registrada'}</p>
+
+              <div class="mt-2.5 flex flex-wrap items-center gap-2 text-[11px]">
+                <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-semibold">${clientOrders.length} orden(es)</span>
+                ${pendingBalance > 0
+                  ? `<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 font-bold">Saldo: ${fmtSoles(pendingBalance)}</span>`
+                  : `<span class="px-2 py-0.5 rounded-md bg-green-100 text-jamcez-green font-bold">Al día</span>`}
+              </div>
+
+              <div class="mt-3 pt-3 border-t border-slate-100 space-y-1.5">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Equipos (${eqs.length})</p>
+                ${eqs.map(e => `
+                  <div class="text-xs bg-slate-50 px-2.5 py-1.5 rounded-lg flex items-center justify-between gap-2">
+                    <span class="font-medium text-jamcez-navy truncate">${e.type}: ${e.brand} ${e.model}</span>
+                    <button onclick="deleteEquipment('${e.id}')" class="text-red-500 hover:text-red-700"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+                  </div>
+                `).join('') || '<p class="text-xs text-slate-400 italic">Sin equipos registrados</p>'}
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button onclick="openEquipmentModal('${c.id}')" class="py-2 px-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-jamcez-blue text-xs font-bold transition flex items-center justify-center gap-1">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Equipo
+              </button>
+              <button onclick="sendClientReportWhatsApp('${c.id}')" class="py-2 px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center justify-center gap-1 shadow-sm">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Reporte WA
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openClientModal(clientId = null) {
+      document.getElementById('client-id').value = clientId || '';
+      if (clientId) {
+        const c = state.clients.find(x => x.id === clientId);
+        document.getElementById('client-name').value = c.name;
+        document.getElementById('client-phone').value = c.phone;
+        document.getElementById('client-address').value = c.address || '';
+        document.getElementById('client-notes').value = c.notes || '';
+      } else {
+        document.getElementById('client-name').value = '';
+        document.getElementById('client-phone').value = '';
+        document.getElementById('client-address').value = '';
+        document.getElementById('client-notes').value = '';
+      }
+      document.getElementById('modal-client').classList.remove('hidden');
+    }
+
+    function saveClient(e) {
+      e.preventDefault();
+      const id = document.getElementById('client-id').value;
+      const payload = {
+        id: id || 'c_' + Date.now(),
+        name: document.getElementById('client-name').value.trim(),
+        phone: document.getElementById('client-phone').value.trim(),
+        address: document.getElementById('client-address').value.trim(),
+        notes: document.getElementById('client-notes').value.trim()
+      };
+      if (id) {
+        const idx = state.clients.findIndex(c => c.id === id);
+        if (idx >= 0) state.clients[idx] = payload;
+      } else {
+        state.clients.push(payload);
+      }
+      saveState();
+      closeModal('modal-client');
+      renderAll();
+      showToast('Cliente guardado');
+    }
+
+    async function importDeviceContacts() {
+      if ('contacts' in navigator && 'ContactsManager' in window) {
+        try {
+          const contacts = await navigator.contacts.select(['name', 'tel'], { multiple: true });
+          contacts.forEach(ct => {
+            const name = ct.name?.[0] || 'Contacto';
+            const phone = ct.tel?.[0] || '';
+            state.clients.push({ id: 'c_' + Date.now() + Math.random(), name, phone, address: '', notes: 'Importado del dispositivo' });
+          });
+          saveState();
+          renderAll();
+          showToast(`${contacts.length} contacto(s) importado(s)`);
+        } catch (err) {
+          showToast('Importación cancelada');
+        }
+      } else {
+        openClientModal();
+        showToast('Tu navegador no soporta selector nativo; usa ingreso rápido');
+      }
+    }
+
+    function openEquipmentModal(preselectClientId = null) {
+      const sel = document.getElementById('eq-client');
+      sel.innerHTML = state.clients.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+      if (preselectClientId) sel.value = preselectClientId;
+      document.getElementById('eq-id').value = '';
+      document.getElementById('eq-brand').value = '';
+      document.getElementById('eq-model').value = '';
+      document.getElementById('eq-serial').value = '';
+      const baseServiceDate = (!document.getElementById('modal-order').classList.contains('hidden') && document.getElementById('order-date').value)
+        ? document.getElementById('order-date').value
+        : todayStr();
+      document.getElementById('eq-warranty').value = addDaysStr(365, baseServiceDate);
+      document.getElementById('modal-equipment').classList.remove('hidden');
+    }
+
+    function saveEquipment(e) {
+      e.preventDefault();
+      state.equipments.push({
+        id: 'e_' + Date.now(),
+        clientId: document.getElementById('eq-client').value,
+        type: document.getElementById('eq-type').value,
+        brand: document.getElementById('eq-brand').value.trim(),
+        model: document.getElementById('eq-model').value.trim(),
+        serial: document.getElementById('eq-serial').value.trim(),
+        warrantyUntil: document.getElementById('eq-warranty').value
+      });
+      saveState();
+      closeModal('modal-equipment');
+      renderAll();
+      if (!document.getElementById('modal-order').classList.contains('hidden')) {
+        populateOrderEquipments();
+      }
+      showToast('Equipo agregado');
+    }
+
+    function deleteEquipment(id) {
+      state.equipments = state.equipments.filter(e => e.id !== id);
+      saveState();
+      renderAll();
+      showToast('Equipo eliminado');
+    }
+
+    // --- INVENTARIO ---
+    function switchInventoryTab(tab) {
+      currentInventoryTab = tab;
+      document.querySelectorAll('.inv-tab-btn').forEach(btn => {
+        const active = btn.dataset.invTab === tab;
+        btn.className = active
+          ? 'inv-tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-white text-jamcez-navy shadow-sm'
+          : 'inv-tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-jamcez-navy';
+      });
+      renderInventory();
+    }
+
+    function renderInventory() {
+      const q = (document.getElementById('inventory-search')?.value || '').toLowerCase().trim();
+      const items = state.inventory.filter(i => {
+        const matchCat = i.category === currentInventoryTab;
+        const matchQ = !q || i.model.toLowerCase().includes(q) || (i.code || '').toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const grid = document.getElementById('inventory-grid');
+      if (!items.length) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-500 border border-slate-200">No se encontraron productos en esta categoría.</div>`;
+        return;
+      }
+      grid.innerHTML = items.map(i => {
+        const margin = Number(i.price) - Number(i.cost);
+        const low = i.stock <= 2;
+        return `
+          <div class="bg-white rounded-2xl p-5 border ${low ? 'border-amber-300' : 'border-slate-200'} shadow-sm space-y-3">
+            <div class="flex items-start gap-3">
+              ${i.photo ? `<img src="${i.photo}" alt="${i.model}" class="w-16 h-16 object-cover rounded-xl border border-slate-200 shrink-0" />` : ''}
+              <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between gap-2">
+                  <h4 class="font-bold text-jamcez-navy text-sm leading-snug">${i.model}</h4>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 ${low ? 'bg-amber-100 text-amber-800' : 'bg-blue-50 text-jamcez-blue'}">
+                    ${low ? 'Stock Bajo' : 'Disponible'}
+                  </span>
+                </div>
+                ${i.code ? `<p class="text-[11px] font-mono text-slate-500 mt-1">SKU/QR: ${i.code}</p>` : ''}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-center bg-slate-50 rounded-xl p-2.5 text-xs">
+              <div><p class="text-slate-400">Costo</p><p class="font-bold text-slate-700">${fmtSoles(i.cost)}</p></div>
+              <div><p class="text-slate-400">Venta</p><p class="font-bold text-jamcez-navy">${fmtSoles(i.price)}</p></div>
+              <div><p class="text-slate-400">Margen</p><p class="font-extrabold text-jamcez-green">+${fmtSoles(margin)}</p></div>
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-sm font-extrabold text-jamcez-navy">Stock: ${i.stock} und.</span>
+              <div class="flex items-center gap-1.5">
+                <button onclick="adjustStock('${i.id}', -1)" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 font-extrabold text-jamcez-navy">-1</button>
+                <button onclick="adjustStock('${i.id}', 1)" class="w-8 h-8 rounded-lg bg-jamcez-blue hover:bg-blue-700 font-extrabold text-white">+1</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function adjustStock(id, delta) {
+      const item = state.inventory.find(i => i.id === id);
+      if (!item) return;
+      item.stock = Math.max(0, item.stock + delta);
+      saveState();
+      renderInventory();
+    }
+
+    function openInventoryModal(category, prefillCode = '') {
+      document.getElementById('inv-category').value = category;
+      document.getElementById('modal-inv-title').textContent = category === 'camaras' ? 'Agregar Cámara en Stock' : (category === 'grabadores' ? 'Agregar NVR / DVR' : 'Agregar Repuesto');
+      document.getElementById('inv-code').value = prefillCode;
+      document.getElementById('inv-model').value = '';
+      document.getElementById('inv-stock').value = 1;
+      document.getElementById('inv-cost').value = 0;
+      document.getElementById('inv-price').value = 0;
+      quitarFotoProducto();
+      document.getElementById('modal-inventory').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function saveInventory(e) {
+      e.preventDefault();
+      const cat = document.getElementById('inv-category').value;
+      const code = document.getElementById('inv-code').value.trim();
+      const model = document.getElementById('inv-model').value.trim();
+      const qty = Number(document.getElementById('inv-stock').value || 1);
+      const cost = Number(document.getElementById('inv-cost').value || 0);
+      const price = Number(document.getElementById('inv-price').value || 0);
+
+      const existing = state.inventory.find(i =>
+        (code && i.code && i.code.toLowerCase() === code.toLowerCase()) ||
+        (i.category === cat && i.model.toLowerCase() === model.toLowerCase())
+      );
+
+      if (existing) {
+        existing.stock += qty;
+        existing.cost = cost;
+        existing.price = price;
+        if (code) existing.code = code;
+        if (fotoProductoActual) existing.photo = fotoProductoActual;
+        showToast('Stock sumado al producto existente');
+      } else {
+        state.inventory.push({
+          id: 'i_' + Date.now(),
+          category: cat,
+          code,
+          model,
+          stock: qty,
+          cost,
+          price,
+          photo: fotoProductoActual
+        });
+        showToast('Nuevo producto agregado al stock');
+      }
+      quitarFotoProducto();
+      saveState();
+      closeModal('modal-inventory');
+      switchInventoryTab(cat);
+    }
+
+    // --- FOTO DE PRODUCTO (COMPRESIÓN PARA LOCALSTORAGE) ---
+    function procesarFotoProducto(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const MAX = 400;
+          let width = img.width;
+          let height = img.height;
+          if (width > height && width > MAX) {
+            height = Math.round((height * MAX) / width);
+            width = MAX;
+          } else if (height > MAX) {
+            width = Math.round((width * MAX) / height);
+            height = MAX;
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+
+          fotoProductoActual = canvas.toDataURL('image/jpeg', 0.65);
+          document.getElementById('inv-foto-preview').src = fotoProductoActual;
+          document.getElementById('inv-foto-preview-wrap').classList.remove('hidden');
+          document.getElementById('btn-quitar-foto').classList.remove('hidden');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function quitarFotoProducto() {
+      fotoProductoActual = '';
+      const inp = document.getElementById('inv-foto-input');
+      if (inp) inp.value = '';
+      const prev = document.getElementById('inv-foto-preview');
+      if (prev) prev.src = '';
+      document.getElementById('inv-foto-preview-wrap')?.classList.add('hidden');
+      document.getElementById('btn-quitar-foto')?.classList.add('hidden');
+    }
+
+    // --- ESCÁNER QR / CÓDIGO DE BARRAS ---
+    function openScannerForQuickAdd() {
+      escanerQuickAddMode = true;
+      abrirEscaner('inv-code');
+    }
+
+    function abrirEscaner(targetInputId = 'inv-code') {
+      escanerTargetInputId = targetInputId;
+      const modal = document.getElementById('modal-escaner');
+      modal.classList.remove('hidden');
+      document.getElementById('escaner-estado').textContent = 'Iniciando cámara...';
+      lucide.createIcons();
+
+      if (typeof Html5Qrcode === 'undefined') {
+        document.getElementById('escaner-estado').textContent = 'No se cargó la librería del escáner. Verifica tu conexión a internet.';
+        return;
+      }
+
+      html5QrScanner = new Html5Qrcode('lector-qr');
+      html5QrScanner.start(
+        { facingMode: 'environment' },
+        { fps: 10, qrbox: { width: 250, height: 160 } },
+        (codigoLeido) => {
+          if (navigator.vibrate) navigator.vibrate(100);
+          cerrarEscaner();
+
+          const existente = state.inventory.find(p => p.code && p.code.toLowerCase() === codigoLeido.toLowerCase());
+
+          if (escanerQuickAddMode) {
+            escanerQuickAddMode = false;
+            if (existente) {
+              existente.stock += 1;
+              saveState();
+              switchInventoryTab(existente.category);
+              showToast(`+1 sumado a ${existente.model} (Stock: ${existente.stock})`);
+            } else {
+              openInventoryModal(currentInventoryTab, codigoLeido);
+              showToast('Código nuevo detectado. Completa los datos del producto.');
+            }
+          } else {
+            const target = document.getElementById(escanerTargetInputId);
+            if (target) target.value = codigoLeido;
+            if (existente) {
+              document.getElementById('inv-model').value = existente.model;
+              document.getElementById('inv-cost').value = existente.cost;
+              document.getElementById('inv-price').value = existente.price;
+              showToast(`Producto existente: ${existente.model}`);
+            } else {
+              showToast('Código escaneado correctamente');
+            }
+          }
+        },
+        () => {}
+      ).then(() => {
+        document.getElementById('escaner-estado').textContent = 'Apunta la cámara al QR o código de barras...';
+      }).catch(() => {
+        document.getElementById('escaner-estado').textContent = 'No se pudo acceder a la cámara. Verifica permisos y HTTPS.';
+      });
+    }
+
+    function cerrarEscaner() {
+      document.getElementById('modal-escaner').classList.add('hidden');
+      if (html5QrScanner) {
+        html5QrScanner.stop().then(() => {
+          html5QrScanner.clear();
+          html5QrScanner = null;
+        }).catch(() => {
+          html5QrScanner = null;
+        });
+      }
+    }
+
+    // --- GARANTÍAS ---
+    function renderWarranties() {
+      const q = (document.getElementById('warranty-search')?.value || '').toLowerCase();
+      const f = document.getElementById('warranty-filter')?.value || 'ALL';
+
+      const rows = state.equipments.map(e => {
+        const client = state.clients.find(c => c.id === e.clientId)?.name || 'Cliente';
+        const diffDays = getDaysFromToday(e.warrantyUntil);
+        let stateW = 'VIGENTE';
+        if (diffDays < 0) stateW = 'VENCIDA';
+        else if (diffDays <= 30) stateW = 'POR_VENCER';
+        return { ...e, client, diffDays, stateW };
+      }).filter(item => {
+        const matchQ = item.client.toLowerCase().includes(q) || item.model.toLowerCase().includes(q) || (item.serial || '').toLowerCase().includes(q);
+        const matchF = f === 'ALL' || item.stateW === f;
+        return matchQ && matchF;
+      });
+
+      const grid = document.getElementById('warranties-grid');
+      grid.innerHTML = rows.map(r => {
+        const badge = r.stateW === 'VIGENTE'
+          ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-green-100 text-jamcez-green">${r.diffDays} días restantes</span>`
+          : r.stateW === 'POR_VENCER'
+            ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Vence en ${r.diffDays} días</span>`
+            : `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-700">Vencida</span>`;
+
+        return `
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-xs font-semibold text-jamcez-blue">${r.type}</p>
+                <h4 class="font-bold text-jamcez-navy text-sm">${r.brand} ${r.model}</h4>
+              </div>
+              ${badge}
+            </div>
+            <p class="text-xs text-slate-600">Cliente: <span class="font-bold text-jamcez-navy">${r.client}</span></p>
+            <div class="text-xs text-slate-500 flex justify-between pt-2 border-t border-slate-100">
+              <span>Serie: ${r.serial || 'N/A'}</span>
+              <span>Hasta: ${r.warrantyUntil || '-'}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderDashboard();
+      renderOrders();
+      renderClients();
+      renderInventory();
+      renderWarranties();
+      lucide.createIcons();
+    }
+
+    // --- EVENTO INSTALACIÓN PWA ---
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('install-pwa-btn').classList.remove('hidden');
+    });
+    document.getElementById('install-pwa-btn')?.addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt = null;
+      }
+    });
+
+    // Marcar fecha de pago como modificada manualmente si el usuario la edita
+    document.getElementById('order-payment-date')?.addEventListener('change', function () {
+      this.dataset.userModified = '1';
+    });
+
+    window.onload = function () {
+      renderAll();
+    };
+
+    // === RESPALDO Y RESTAURACIÓN EN JSON ===
+    function exportarRespaldoJSON() {
+      try {
+        const datos = {};
+        for (let i = 0; i < localStorage.length; i++) {
+          const clave = localStorage.key(i);
+          datos[clave] = localStorage.getItem(clave);
+        }
+
+        const contenido = JSON.stringify({
+          app: "jamcez-gestion",
+          fechaRespaldo: new Date().toISOString(),
+          data: datos
+        }, null, 2);
+
+        const blob = new Blob([contenido], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+
+        const hoy = todayStr();
+        a.href = url;
+        a.download = `respaldo-jamcez-${hoy}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        showToast(`Respaldo descargado: respaldo-jamcez-${hoy}.json`);
+      } catch (error) {
+        showToast("Error al exportar respaldo: " + error.message);
+      }
+    }
+
+    function prepararImportacionJSON(event) {
+      const archivo = event.target.files[0];
+      if (!archivo) return;
+
+      const lector = new FileReader();
+      lector.onload = function(e) {
+        try {
+          const respaldo = JSON.parse(e.target.result);
+          if (!respaldo || !respaldo.data || typeof respaldo.data !== "object") {
+            showToast("Archivo no válido para JAMCEZ Gestión.");
+            return;
+          }
+          pendingBackupData = respaldo.data;
+          const fechaTxt = respaldo.fechaRespaldo ? respaldo.fechaRespaldo.slice(0, 10) : "archivo";
+          document.getElementById('import-confirm-text').textContent =
+            `¿Deseas restaurar este respaldo del ${fechaTxt}? Esto reemplazará los datos actuales en este dispositivo.`;
+          document.getElementById('modal-confirm-import').classList.remove('hidden');
+          lucide.createIcons();
+        } catch (error) {
+          showToast("No se pudo leer el archivo JSON.");
+        } finally {
+          event.target.value = "";
+        }
+      };
+      lector.readAsText(archivo);
+    }
+
+    function cancelarImportacionJSON() {
+      pendingBackupData = null;
+      closeModal('modal-confirm-import');
+    }
+
+    function confirmarImportacionJSON() {
+      if (!pendingBackupData) return;
+      localStorage.clear();
+      Object.keys(pendingBackupData).forEach((clave) => {
+        localStorage.setItem(clave, pendingBackupData[clave]);
+      });
+      pendingBackupData = null;
+      closeModal('modal-confirm-import');
+      state = loadState();
+      renderAll();
+      showToast("Datos restaurados correctamente");
+    }
+
+    // === BORRAR DATOS DE DEMO Y EMPEZAR DE CERO ===
+    function abrirModalBorrarTodo() {
+      document.getElementById('modal-confirm-reset').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function confirmarBorrarTodo() {
+      state = {
+        clients: [],
+        equipments: [],
+        inventory: [],
+        orders: []
+      };
+      // Guardamos explícitamente los arrays vacíos bajo STORAGE_KEY para que loadState()
+      // detecte la clave existente y no vuelva a cargar defaultData al recargar
+      saveState();
+      closeModal('modal-confirm-reset');
+      renderAll();
+      showToast("Sistema limpio: todos los datos de demo fueron eliminados");
+    }
+  </script>
+</body>
+</html>
